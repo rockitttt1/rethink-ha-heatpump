@@ -7,14 +7,22 @@ import * as TLV from '@/util/tlv'
 import HADevice from './base'
 import { Enum } from '@/util/enum'
 
-// LG names: 25 Heat Pump, 26 Auto (heat pump first, elements on high demand),
-// 27 Turbo (elements always on), 28 Vacation (keeps the tank at a minimum
-// temperature; HA has no vacation mode, so it is exposed as off).
+// LG modes: 25 Heat pump only, 26 Heat pump + Turbo (elements on high demand),
+// 27 Turbo (electric elements always on), 28 Vacation (keeps the tank at a
+// minimum temperature; HA has no vacation mode, so it is exposed as off).
 const MODES = Enum.of({
-    heat_pump: 25,
-    eco: 26,
-    performance: 27,
-    off: 28,
+  heat_pump: 25,
+  high_demand: 26,
+  electric: 27,
+  off: 28,
+})
+
+// Custom labels for the extra select entity (same LG codes).
+const MODE_LABELS = Enum.of({
+  'Heat pump only': 25,
+  'Heat pump and Turbo': 26,
+  'Turbo (electric element)': 27,
+  'Vacation mode': 28,
 })
 
 // Alert codes on 0x2b1 (LG airState.notification). The codes come from the model
