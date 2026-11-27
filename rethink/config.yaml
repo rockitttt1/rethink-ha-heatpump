@@ -10,7 +10,7 @@ arch:
     - armv7
 
 # Container image & init
-image: ghcr.io/rockitttt1/rethink-ha-heatpump:dev
+image: ghcr.io/rockitttt1/rethink-ha-heatpump
 init: true
 
 # Selects add-on mode in rethink-cloud - it configures itself from the Supervisor
