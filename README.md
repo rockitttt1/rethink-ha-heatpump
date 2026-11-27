@@ -6,7 +6,7 @@ The project is developed by reverse engineering various components of the ThinQ 
 ## Status
 
 A working version of `rethink-cloud` is now available. This is a service which emulates the cloud part of ThinQ and translates the protocol to
-HomeAssistant-compatible MQTT.
+HomeAssistant-compatible MQTT. 
 
 An optional "bridge" mode is also supported, in which the messages are forwarded to the actual LG ThinQ cloud. This can be used as a reverse-engineering
 aid, or simply to allow the user to still use the original LG app alongside HomeAssistant.
