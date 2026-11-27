@@ -43,13 +43,12 @@ Enable the MQTT integration in Home Assistant.
 
 Open the app's Configuration tab. The minimal set of options for typical configurations is listed below.
 
-| Option             | Default         | Description                                                                                                                                                      |
-| ------------------ | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `hostname`         | `rethink.lan`   | The DNS name your appliances are redirected to. Must be a name, not an IP, and must resolve by DNS — appliances do not do mDNS, so `.local` names will not work. |
-| `mqtt_url`         | _(empty)_       | Leave blank if using the Mosquitto broker app. Otherwise, point it at your MQTT broker's URL, e.g. `mqtt://192.168.1.10:1883`.                                    |
-| `mqtt_user`        | _(empty)_       | Username for the MQTT broker, needed only if using a custom `mqtt_url`.                                                                                          |
-| `mqtt_pass`        | _(empty)_       | Password for the MQTT broker, needed only if using a custom `mqtt_url`.                                                                                          |
-
+| Option      | Default       | Description                                                                                                                                                      |
+| ----------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hostname`  | `rethink.lan` | The DNS name your appliances are redirected to. Must be a name, not an IP, and must resolve by DNS — appliances do not do mDNS, so `.local` names will not work. |
+| `mqtt_url`  | _(empty)_     | Leave blank if using the Mosquitto broker app. Otherwise, point it at your MQTT broker's URL, e.g. `mqtt://192.168.1.10:1883`.                                   |
+| `mqtt_user` | _(empty)_     | Username for the MQTT broker, needed only if using a custom `mqtt_url`.                                                                                          |
+| `mqtt_pass` | _(empty)_     | Password for the MQTT broker, needed only if using a custom `mqtt_url`.                                                                                          |
 ### 3. Start
 
 Use the `Start` button on the app's `Info` page to start the app, then open the management panel with the `Open web UI` button. Any devices connected to rethink will show up there.
