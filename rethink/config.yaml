@@ -1,16 +1,16 @@
 # Add-on identity
-name: Rethink (local)
+name: Rethink (local rockitttt1)
 version: 'dev'
 slug: rethink_local
 description: Cloud-free support for LG ThinQ appliances.
-url: https://github.com/anszom/rethink
+url: https://github.com/rockitttt1/rethink-ha-heatpump
 arch:
     - aarch64
     - amd64
     - armv7
 
 # Container image & init
-image: ghcr.io/anszom/rethink:dev
+image: ghcr.io/rockitttt1/rethink-ha-heatpump:dev
 init: true
 
 # Selects add-on mode in rethink-cloud - it configures itself from the Supervisor
@@ -48,7 +48,7 @@ ports:
 
 # User-configurable options & their defaults
 options:
-    hostname: rethink.lan
+    hostname: rethink.lgthinq.com
     discovery_prefix: homeassistant
     rethink_prefix: rethink
     mqtt_url: ''
