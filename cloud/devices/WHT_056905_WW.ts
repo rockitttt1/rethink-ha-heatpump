@@ -12,8 +12,8 @@ import { Enum } from '@/util/enum'
 // minimum temperature; HA has no vacation mode, so it is exposed as off).
 const MODES = Enum.of({
   heat_pump: 25,
-  high_demand: 26,
-  electric: 27,
+  eco: 26,
+  performance: 27,
   off: 28,
 })
 
