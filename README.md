@@ -12,7 +12,7 @@ An optional "bridge" mode is also supported, in which the messages are forwarded
 aid, or simply to allow the user to still use the original LG app alongside HomeAssistant.
 
 ## Supported appliances
-
+ 
 The following appliances are currently supported in rethink. The first column is the model name as reported by the appliance over ThinQ,
 the second one is the model it is sold as.
 
