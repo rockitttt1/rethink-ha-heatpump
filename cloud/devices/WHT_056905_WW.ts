@@ -91,16 +91,17 @@ export default class Device extends TLVDevice {
             name: 'mode',
             comp: 'water_heater',
             read_xform: (raw) => MODES.map(raw),
+            read_callback: (mode) => {
+                const code = MODES.unmap(String(mode))
+                if (code !== undefined) {
+                    const label = MODE_LABELS.map(code)
+                    if (label !== undefined) {
+                        this.publishProperty('mode_select', label)
+                    }
+                }
+                return true
+            },
             write_xform: (val) => MODES.unmap(val),
-            write_attach: [0x256],
-        })
-
-        this.addField(config, {
-            id: 0x1f9,
-            name: '',
-            comp: 'mode_select',
-            read_xform: (raw) => MODE_LABELS.map(raw),
-            write_xform: (val) => MODE_LABELS.unmap(val),
             write_attach: [0x256],
         })
 
@@ -287,6 +288,18 @@ export default class Device extends TLVDevice {
         )
 
         this.setConfig(config)
+    }
+
+    setProperty(prop: string, value: unknown) {
+        if (prop === 'mode_select') {
+            const code = MODE_LABELS.unmap(String(value))
+            const haMode = code !== undefined ? MODES.map(code) : undefined
+            if (haMode !== undefined) {
+                super.setProperty('mode', haMode)
+            }
+            return
+        }
+        super.setProperty(prop, value)
     }
 
     valuesReceived() {
