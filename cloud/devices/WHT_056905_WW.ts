@@ -19,10 +19,10 @@ const MODES = Enum.of({
 
 // Custom labels for the extra select entity (same LG codes).
 const MODE_LABELS = Enum.of({
-    'Heat pump only': 25,
-    'Heat pump and Turbo': 26,
-    'Turbo (electric element)': 27,
-    'Vacation mode': 28,
+    'Warmtepomp Only': 25,
+    'Warmtepomp en Turbo': 26,
+    'Turbo (Alleen elektrisch element)': 27,
+    'Vakantiemodus (35c)': 28,
 })
 
 // Alert codes on 0x2b1 (LG airState.notification). The codes come from the model
@@ -67,6 +67,13 @@ export default class Device extends TLVDevice {
                     max_temp: 60,
                     modes: MODES.options,
                 },
+                mode_select: {
+                    platform: 'select',
+                    unique_id: '$deviceid-mode_select',
+                    name: 'Werkingsmodus',
+                    icon: 'mdi:heat-pump',
+                    options: MODE_LABELS.options,
+                },
             },
         })
 
@@ -85,6 +92,15 @@ export default class Device extends TLVDevice {
             comp: 'water_heater',
             read_xform: (raw) => MODES.map(raw),
             write_xform: (val) => MODES.unmap(val),
+            write_attach: [0x256],
+        })
+
+        this.addField(config, {
+            id: 0x1f9,
+            name: '',
+            comp: 'mode_select',
+            read_xform: (raw) => MODE_LABELS.map(raw),
+            write_xform: (val) => MODE_LABELS.unmap(val),
             write_attach: [0x256],
         })
 
@@ -274,6 +290,7 @@ export default class Device extends TLVDevice {
     }
 
     valuesReceived() {
+
         if (this.initialValuesReceived) return
         this.initialValuesReceived = true
         this.send_custom('setMaskingInfo', 0, { blacklist_tlv: '1200' })
