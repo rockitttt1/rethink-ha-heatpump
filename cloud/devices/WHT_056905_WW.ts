@@ -290,7 +290,6 @@ export default class Device extends TLVDevice {
     }
 
     valuesReceived() {
-
         if (this.initialValuesReceived) return
         this.initialValuesReceived = true
         this.send_custom('setMaskingInfo', 0, { blacklist_tlv: '1200' })
