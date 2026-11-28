@@ -290,9 +290,9 @@ export default class Device extends TLVDevice {
         this.setConfig(config)
     }
 
-    setProperty(prop: string, value: unknown) {
+    setProperty(prop: string, value: string) {
         if (prop === 'mode_select') {
-            const code = MODE_LABELS.unmap(String(value))
+            const code = MODE_LABELS.unmap(value)
             const haMode = code !== undefined ? MODES.map(code) : undefined
             if (haMode !== undefined) {
                 super.setProperty('mode', haMode)
